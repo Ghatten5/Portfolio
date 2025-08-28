@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trey Portfolio</title>
+<meta name="description" content="Portfolio of Trey, software developer, showcasing skills in web and game development.">
+<meta name="keywords" content="portfolio, software developer, web development, game development, programming">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+<style>
+/* General Reset */
+* { box-sizing: border-box; margin:0; padding:0; }
+body { font-family:'Inter', sans-serif; background:#0d0d0d; color:#f5f5f5; scroll-behavior: smooth; overflow-x:hidden; cursor:none; }
+
+/* Links and buttons */
+a { text-decoration:none; color:inherit; }
+a:focus, .btn:focus { outline:none; color:#1db954; }
+
+/* Header */
+header { position:fixed; top:0; width:100%; background:rgba(13,13,13,0.95); display:flex; justify-content:space-between; padding:20px 50px; z-index:1001; transition:background 0.3s; }
+header nav a { margin-left:30px; font-weight:600; transition:color 0.3s; }
+header nav a:hover { color:#1db954; }
+
+/* Hero Section */
+.hero { display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; text-align:center; padding:0 20px; background: linear-gradient(135deg,#1db954,#0d0d0d); position:relative; z-index:1; animation:fadeIn 2s ease-in; }
+.hero h1 { font-size:4rem; margin-bottom:10px; font-weight:800; animation:slideIn 1s ease-out forwards; }
+.hero p { font-size:1.5rem; margin-bottom:30px; opacity:0; animation:fadeText 2s forwards 1s; }
+.btn { background:#1db954; color:#0d0d0d; padding:15px 30px; font-size:1rem; font-weight:600; border:none; border-radius:50px; cursor:pointer; transition: transform 0.3s, box-shadow 0.3s; }
+.btn:hover { transform:scale(1.1); box-shadow:0 0 15px #1db954; }
+
+/* Sections */
+section { padding:100px 50px; max-width:1200px; margin:auto; position:relative; z-index:1; }
+h2 { font-size:2.5rem; margin-bottom:30px; position:relative; }
+h2::after { content:''; display:block; width:60px; height:4px; background:#1db954; margin-top:10px; border-radius:2px; }
+.about, .skills, .dream, .contact { opacity:0; transform:translateY(50px); transition: all 1s ease-out; }
+.visible { opacity:1; transform:translateY(0); }
+.about p, .skills p, .dream p, .contact p { font-size:1.2rem; line-height:1.8; margin-bottom:15px; }
+
+/* Skills List */
+.skills ul { list-style:none; display:flex; flex-wrap:wrap; margin-top:20px; }
+.skills ul li { background:#1a1a1a; padding:10px 20px; margin:10px; border-radius:30px; transition: transform 0.3s, background 0.3s; cursor:default; }
+.skills ul li:hover { transform:scale(1.1); background:#1db954; color:#0d0d0d; }
+
+/* Footer */
+footer { text-align:center; padding:30px 0; background:#0a0a0a; position:relative; z-index:1; }
+
+/* Particles */
+#tsparticles { position:fixed; top:0; left:0; width:100%; height:100%; z-index:0; }
+
+/* Custom Cursor */
+.cursor { width:20px; height:20px; border:2px solid #1db954; border-radius:50%; position:fixed; pointer-events:none; top:0; left:0; transform:translate(-50%,-50%); transition:transform 0.1s ease-out, background 0.2s, scale 0.2s; z-index:10000; background:transparent; }
+.cursor.hover { transform:translate(-50%,-50%) scale(1.5); background:#1db954; }
+
+/* Animations */
+@keyframes fadeIn { 0% {opacity:0;} 100% {opacity:1;} }
+@keyframes slideIn { 0% {transform:translateY(-50px); opacity:0;} 100% {transform:translateY(0); opacity:1;} }
+@keyframes fadeText { 0% {opacity:0;} 100% {opacity:1;} }
+
+/* Responsive */
+@media(max-width:768px) {
+    .hero h1 { font-size:3rem; }
+    header { flex-direction:column; padding:15px 30px; }
+    header nav { margin-top:10px; }
+    section { padding:80px 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Particles -->
+<div id="tsparticles"></div>
+
+<!-- Custom Cursor -->
+<div class="cursor"></div>
+
+<header>
+    <div class="logo">Trey</div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#dream">Dream Job</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1>Hello, I'm Trey</h1>
+    <p>Software Developer & Problem Solver</p>
+    <button class="btn" onclick="scrollToSection('about')">Learn More</button>
+</section>
+
+<section id="about" class="about">
+    <h2>About Me</h2>
+    <p>My name is Trey, I am 19 years old, and I am passionate about exploring the intersection of technology and society. I enjoy software development, game development, and problem solving. I am always eager to face challenges and find creative, efficient solutions.</p>
+    <p>I approach tasks with curiosity and determination, analyzing complex problems, breaking them down, and finding effective solutions. Communication, collaboration, and adaptability are key values for me.</p>
+</section>
+
+<section id="skills" class="skills">
+    <h2>Skills & Experience</h2>
+    <p>I have developed skills in programming, web development, and beginner-level game development. I am comfortable learning new tools and frameworks, and I continuously refine my abilities to stay updated with modern technology.</p>
+    <ul>
+        <li>Problem Solving</li>
+        <li>Web Development</li>
+        <li>Game Development</li>
+        <li>Programming</li>
+        <li>Team Collaboration</li>
+        <li>Adaptability</li>
+    </ul>
+</section>
+
+<section id="dream" class="dream">
+    <h2>Dream Job</h2>
+    <p>My ultimate goal is to become a Software Engineer at Apple, working on innovative products with real-world impact. I am inspired by Apple’s creativity, design, and technical excellence.</p>
+    <p>To achieve this, I am committed to continuous learning, improving my technical skills, and gaining experience through meaningful projects.</p>
+</section>
+
+<section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>If you’d like to connect or collaborate, I am always open to communication. Reach me by email at <a href="mailto:TreyWilliams2025@outlook.com">TreyWilliams2025@outlook.com</a>.</p>
+</section>
+
+<footer>&copy; 2025 Trey. All rights reserved.</footer>
+
+<script>
+// Smooth scroll
+function scrollToSection(id){ document.getElementById(id).scrollIntoView({behavior:'smooth'}); }
+
+// Fade-in sections
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver((entries, observer)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){ entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+    });
+},{threshold:0.2});
+sections.forEach(section=>observer.observe(section));
+
+// tsParticles
+tsParticles.load("tsparticles",{
+    fpsLimit:60,
+    particles:{
+        number:{value:50},
+        color:{value:"#1db954"},
+        shape:{type:"circle"},
+        opacity:{value:0.5},
+        size:{value:{min:1,max:3}},
+        move:{enable:true,speed:1,direction:"none",random:true,outModes:{default:"bounce"}},
+        links:{enable:true,distance:120,color:"#1db954",opacity:0.2,width:1}
+    },
+    interactivity:{
+        events:{onHover:{enable:true,mode:"grab"},onClick:{enable:true,mode:"push"}},
+        modes:{grab:{distance:140,links:{opacity:0.5}},push:{quantity:4}}
+    },
+    detectRetina:true,
+    background:{color:"#0d0d0d"}
+});
+
+// Custom cursor
+const cursor=document.querySelector('.cursor');
+let mouseX=0, mouseY=0, currentX=0, currentY=0;
+document.addEventListener('mousemove', e=>{ mouseX=e.clientX; mouseY=e.clientY; });
+function animateCursor(){
+    currentX+=(mouseX-currentX)*0.2;
+    currentY+=(mouseY-currentY)*0.2;
+    cursor.style.transform=`translate(${currentX}px,${currentY}px)`;
+    requestAnimationFrame(animateCursor);
+}
+animateCursor();
+
+// Hover effect
+document.querySelectorAll('a, .btn').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cursor.classList.add('hover'));
+    el.addEventListener('mouseleave',()=>cursor.classList.remove('hover'));
+});
+</script>
+
+</body>
+</html>
+
